@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TugasKu — Masuk SIKADU</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B3D2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BCEDD7',
+        'on-primary-container': '#002116',
+        'hero-green': '#0F4A38',
+        'on-hero-green': '#FFFFFF',
+        'warm-gold': '#D9B75B',
+        'on-warm-gold': '#241A00',
+        'secondary-container': '#FFEFCF',
+        'on-secondary-container': '#3D2E00',
+        'tertiary-container': '#DCE4DF',
+        'on-tertiary-container': '#161D1A',
+        'surface': '#F7F6F2',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#5E5F5C',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1ED',
+        'surface-container': '#E3E2DF',
+        'outline': '#777774',
+        'outline-variant': '#E3E2DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#90741D',
+        'on-warning': '#070707',
+        'warning-container': '#FFEFCF',
+        'on-warning-container': '#241A00',
+        'success': '#214F3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#CAFCE5',
+        'on-success-container': '#002116',
+        'dark-surface': '#111715',
+        'dark-on-surface': '#ECECE7',
+        'dark-on-surface-variant': '#B4BCB7',
+        'dark-surface-container-lowest': '#18211E',
+        'dark-surface-container-low': '#1E2925',
+        'dark-surface-container': '#26332E',
+        'dark-outline': '#7D8782',
+        'dark-outline-variant': '#2C3A34',
+        'dark-primary-accent': '#A0D1BC',
+        'dark-primary-container': '#174234',
+        'dark-on-primary-container': '#BCEDD7',
+        'dark-secondary-container': '#3D2E00',
+        'dark-on-secondary-container': '#FFEFCF',
+        'dark-tertiary-container': '#24302B',
+        'dark-on-tertiary-container': '#DCE4DF',
+        'dark-error-text': '#FFB4AB',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success-text': '#A0D1BC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'WEIGHT' 300, 'FILL' 0;
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased min-h-[884px] transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="relative min-h-[884px] max-w-md mx-auto bg-surface dark:bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Deep Forest Green Brand Header with Batik Pattern -->
+    <header class="relative overflow-hidden bg-primary text-on-primary rounded-b-xl px-gutter-md pt-10 pb-10 shadow-sm">
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-10" aria-hidden="true">
+        <defs>
+          <pattern id="batik-auth" width="48" height="48" patternUnits="userSpaceOnUse">
+            <circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="0" cy="0" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="48" cy="0" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="0" cy="48" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="48" cy="48" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <path d="M24 6 L28 20 L42 24 L28 28 L24 42 L20 28 L6 24 L20 20 Z" fill="none" stroke="currentColor" stroke-width="0.7"></path>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#batik-auth)" class="text-warm-gold"></rect>
+      </svg>
+
+      <div class="relative z-10 flex items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-hero-green border border-warm-gold/40">
+            <span class="material-symbols-outlined text-warm-gold text-title-lg" aria-hidden="true">school</span>
+          </span>
+          <div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary block">TugasKu</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-primary-container block">Portal Akademik Mahasiswa</span>
+          </div>
+        </div>
+
+        <button id="theme-toggle-btn" type="button" aria-label="Ganti mode gelap atau terang" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-hero-green border border-warm-gold/30 text-warm-gold transition-colors duration-state-change ease-state-change hover:opacity-90">
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+
+      <div class="relative z-10">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary text-balance">Masuk dengan Akun SIKADU</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-primary-container mt-1.5 text-pretty">Sinkronkan jadwal kuliah dan tugas semester secara otomatis</p>
+      </div>
+    </header>
+
+    <!-- Centered Single Auth Card -->
+    <main class="flex-1 px-gutter-md py-gutter-xl flex flex-col justify-center">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm transition-colors duration-state-change ease-state-change">
+        <form id="sikadu-login-form" class="flex flex-col gap-gutter-md" onsubmit="return false;">
+
+          <!-- NIM / Email Kampus -->
+          <div class="flex flex-col gap-1.5">
+            <label for="nim-input" data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface dark:text-dark-on-surface">
+              NIM atau Email Kampus
+            </label>
+            <input id="nim-input" type="text" value="2206081452" placeholder="Contoh: 2206081452" class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant px-4 py-3 text-body-md text-on-surface dark:text-dark-on-surface tabular-nums placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary focus:ring-primary">
+          </div>
+
+          <!-- Kata Sandi Portal -->
+          <div class="flex flex-col gap-1.5">
+            <label for="password-input" data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface dark:text-dark-on-surface">
+              Kata Sandi SIKADU
+            </label>
+            <div class="relative">
+              <input id="password-input" type="password" value="sikadu2026" placeholder="Masukkan kata sandi" class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-low border border-outline-variant dark:border-dark-outline-variant pl-4 pr-11 py-3 text-body-md text-on-surface dark:text-dark-on-surface placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary focus:ring-primary">
+              <button id="toggle-password-btn" type="button" aria-label="Tampilkan kata sandi" class="absolute inset-y-0 right-0 px-3 flex items-center text-on-surface-variant dark:text-dark-on-surface-variant hover:text-on-surface dark:hover:text-dark-on-surface">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember & Forgot Password -->
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline text-primary focus:ring-primary">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant">Ingat sesi saya</span>
+            </label>
+            <a href="#lupa-sandi" data-design-text-token="label-md" class="font-headline text-label-md text-primary dark:text-dark-primary-accent hover:underline">
+              Lupa kata sandi?
+            </a>
+          </div>
+
+          <!-- Primary CTA -->
+          <div class="pt-2 flex flex-col gap-3">
+            <a href="../daftar-tugas/DaftarTugas.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-warm-gold text-on-warm-gold px-5 py-3.5 shadow-sm transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-gold">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sync</span>
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg">Masuk &amp; Sinkronkan</span>
+            </a>
+
+            <a href="../daftar-tugas/DaftarTugas.html" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant text-on-surface-variant dark:text-dark-on-surface-variant px-5 py-3 hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-headline text-label-lg">Masuk tanpa sinkronisasi</span>
+            </a>
+          </div>
+
+        </form>
+      </article>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant dark:text-dark-on-surface-variant text-center mt-5 text-pretty">
+        Data jadwal dan tugas dienkripsi serta hanya disinkronkan dari portal resmi SIKADU kampus.
+      </p>
+      <p data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant dark:text-dark-on-surface-variant text-center mt-3">
+        Made By Skyvee Tech
+      </p>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeToggleIcon = document.getElementById('theme-toggle-icon');
+
+      function setDarkMode(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        if (themeToggleIcon) {
+          themeToggleIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        }
+        try {
+          localStorage.setItem('tugasku-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      }
+
+      try {
+        if (localStorage.getItem('tugasku-theme') === 'dark') setDarkMode(true);
+      } catch (e) {}
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          setDarkMode(!document.documentElement.classList.contains('dark'));
+        });
+      }
+
+      const pwInput = document.getElementById('password-input');
+      const pwBtn = document.getElementById('toggle-password-btn');
+      const pwIcon = document.getElementById('toggle-password-icon');
+      if (pwBtn && pwInput && pwIcon) {
+        pwBtn.addEventListener('click', () => {
+          const isHidden = pwInput.type === 'password';
+          pwInput.type = isHidden ? 'text' : 'password';
+          pwIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

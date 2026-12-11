@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TugasKu — Tambah Tugas Baru</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B3D2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BCEDD7',
+        'on-primary-container': '#002116',
+        'hero-green': '#0F4A38',
+        'on-hero-green': '#FFFFFF',
+        'warm-gold': '#D9B75B',
+        'on-warm-gold': '#241A00',
+        'secondary-container': '#FFEFCF',
+        'on-secondary-container': '#3D2E00',
+        'tertiary-container': '#DCE4DF',
+        'on-tertiary-container': '#161D1A',
+        'surface': '#F7F6F2',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#5E5F5C',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1ED',
+        'surface-container': '#E3E2DF',
+        'outline': '#777774',
+        'outline-variant': '#E3E2DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#90741D',
+        'on-warning': '#070707',
+        'warning-container': '#FFEFCF',
+        'on-warning-container': '#241A00',
+        'success': '#214F3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#CAFCE5',
+        'on-success-container': '#002116',
+        'dark-surface': '#111715',
+        'dark-on-surface': '#ECECE7',
+        'dark-on-surface-variant': '#B4BCB7',
+        'dark-surface-container-lowest': '#18211E',
+        'dark-surface-container-low': '#1E2925',
+        'dark-surface-container': '#26332E',
+        'dark-outline': '#7D8782',
+        'dark-outline-variant': '#2C3A34',
+        'dark-primary-accent': '#A0D1BC',
+        'dark-primary-container': '#174234',
+        'dark-on-primary-container': '#BCEDD7',
+        'dark-secondary-container': '#3D2E00',
+        'dark-on-secondary-container': '#FFEFCF',
+        'dark-tertiary-container': '#24302B',
+        'dark-on-tertiary-container': '#DCE4DF',
+        'dark-error-text': '#FFB4AB',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success-text': '#A0D1BC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'WEIGHT' 300, 'FILL' 0;
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased min-h-[884px] transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="relative min-h-[884px] max-w-md mx-auto bg-surface dark:bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Task Flow Header (Back button, no root tabs) -->
+    <header class="relative overflow-hidden bg-primary text-on-primary rounded-b-xl px-gutter-md pt-6 pb-6 shadow-sm">
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-10" aria-hidden="true">
+        <defs>
+          <pattern id="batik-header" width="48" height="48" patternUnits="userSpaceOnUse">
+            <circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="0" cy="0" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="48" cy="0" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="0" cy="48" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="48" cy="48" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <path d="M24 6 L28 20 L42 24 L28 28 L24 42 L20 28 L6 24 L20 20 Z" fill="none" stroke="currentColor" stroke-width="0.7"></path>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#batik-header)" class="text-warm-gold"></rect>
+      </svg>
+
+      <div class="relative z-10 flex items-center gap-3">
+        <a href="../daftar-tugas/DaftarTugas.html" aria-label="Kembali ke daftar tugas" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-hero-green border border-warm-gold/30 text-on-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary">Tambah Tugas Baru</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container">Catat tugas kuliah dan atur pengingatnya</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Focused Single-Column Form -->
+    <main class="flex-1 px-gutter-md pt-gutter-lg pb-10">
+      <form id="add-task-form" class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+
+        <!-- Judul Tugas -->
+        <div class="flex flex-col gap-1.5">
+          <label for="task-title-input" data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface dark:text-dark-on-surface">
+            Judul Tugas
+          </label>
+          <input id="task-title-input" type="text" placeholder="Contoh: Laporan Praktikum Basis Data" class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-4 py-3 text-body-md text-on-surface dark:text-dark-on-surface placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary focus:ring-primary">
+        </div>
+
+        <!-- Mata Kuliah -->
+        <div class="flex flex-col gap-1.5">
+          <label for="course-select" data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface dark:text-dark-on-surface">
+            Mata Kuliah
+          </label>
+          <select id="course-select" class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-4 py-3 text-body-md text-on-surface dark:text-dark-on-surface focus:border-primary focus:ring-primary">
+            <option value="basis-data">Basis Data (IF-301)</option>
+            <option value="sistem-operasi">Sistem Operasi (IF-304)</option>
+            <option value="jaringan-komputer">Jaringan Komputer (IF-305)</option>
+            <option value="pemrograman-web">Pemrograman Web Lanjut (IF-308)</option>
+            <option value="struktur-data">Struktur Data &amp; Algoritma (IF-202)</option>
+            <option value="etika-profesi">Etika Profesi TI (IF-401)</option>
+          </select>
+        </div>
+
+        <!-- Tanggal & Waktu Tenggat -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="due-date" data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface dark:text-dark-on-surface">
+              Tanggal Tenggat
+            </label>
+            <input id="due-date" type="date" value="2026-12-12" class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-3 py-3 text-body-md text-on-surface dark:text-dark-on-surface tabular-nums focus:border-primary focus:ring-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="due-time" data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface dark:text-dark-on-surface">
+              Jam
+            </label>
+            <input id="due-time" type="time" value="23:59" class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-3 py-3 text-body-md text-on-surface dark:text-dark-on-surface tabular-nums focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Prioritas -->
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface dark:text-dark-on-surface">
+            Tingkat Prioritas
+          </span>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-priority="rendah" aria-pressed="false" class="priority-pill inline-flex items-center justify-center gap-1.5 rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-3 py-2 text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change">
+              <span class="w-2 h-2 rounded-full bg-success"></span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Rendah</span>
+            </button>
+
+            <button type="button" data-priority="sedang" aria-pressed="true" class="priority-pill inline-flex items-center justify-center gap-1.5 rounded-full bg-primary dark:bg-warm-gold text-on-primary dark:text-on-warm-gold px-3 py-2 transition-colors duration-state-change ease-state-change">
+              <span class="w-2 h-2 rounded-full bg-warning"></span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Sedang</span>
+            </button>
+
+            <button type="button" data-priority="tinggi" aria-pressed="false" class="priority-pill inline-flex items-center justify-center gap-1.5 rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-3 py-2 text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change">
+              <span class="w-2 h-2 rounded-full bg-error"></span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Tinggi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pengingat -->
+        <div class="flex flex-col gap-1.5">
+          <label for="reminder-select" data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface dark:text-dark-on-surface">
+            Pengingat Otomatis
+          </label>
+          <select id="reminder-select" class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-4 py-3 text-body-md text-on-surface dark:text-dark-on-surface focus:border-primary focus:ring-primary">
+            <option value="2h">2 jam sebelum tenggat</option>
+            <option value="6h">6 jam sebelum tenggat</option>
+            <option value="1d">1 hari sebelum tenggat</option>
+            <option value="3d">3 hari sebelum tenggat</option>
+          </select>
+        </div>
+
+        <!-- Catatan -->
+        <div class="flex flex-col gap-1.5">
+          <label for="task-notes" data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface dark:text-dark-on-surface">
+            Catatan Tambahan
+          </label>
+          <textarea id="task-notes" rows="3" placeholder="Tulis rincian tugas, format file, atau tautan pengumpulan SIKADU..." class="w-full rounded-md bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-4 py-3 text-body-md text-on-surface dark:text-dark-on-surface placeholder:text-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-primary focus:ring-primary"></textarea>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="pt-2 flex flex-col gap-3">
+          <button id="save-task-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-warm-gold text-on-warm-gold px-5 py-3.5 shadow-sm transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-warm-gold">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">save</span>
+            <span id="save-btn-text" data-design-text-token="label-lg" class="font-headline text-label-lg">Simpan Tugas</span>
+          </button>
+
+          <a href="../daftar-tugas/DaftarTugas.html" class="w-full inline-flex items-center justify-center rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant text-on-surface-variant dark:text-dark-on-surface-variant px-5 py-3 hover:bg-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-headline text-label-lg">Batal</span>
+          </a>
+        </div>
+
+      </form>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('tugasku-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+
+      const pills = document.querySelectorAll('.priority-pill');
+      pills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          pills.forEach(p => {
+            const active = p === pill;
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              p.className = 'priority-pill inline-flex items-center justify-center gap-1.5 rounded-full bg-primary dark:bg-warm-gold text-on-primary dark:text-on-warm-gold px-3 py-2 transition-colors duration-state-change ease-state-change';
+            } else {
+              p.className = 'priority-pill inline-flex items-center justify-center gap-1.5 rounded-full bg-surface-container-lowest dark:bg-dark-surface-container-lowest border border-outline-variant dark:border-dark-outline-variant px-3 py-2 text-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change ease-state-change';
+            }
+          });
+        });
+      });
+
+      const saveBtn = document.getElementById('save-task-btn');
+      const saveText = document.getElementById('save-btn-text');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          saveText.textContent = 'Tugas Tersimpan ✓';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

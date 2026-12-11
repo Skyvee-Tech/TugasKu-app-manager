@@ -1,0 +1,219 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TugasKu — Izin Notifikasi Awal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B3D2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BCEDD7',
+        'on-primary-container': '#002116',
+        'hero-green': '#0F4A38',
+        'on-hero-green': '#FFFFFF',
+        'warm-gold': '#D9B75B',
+        'on-warm-gold': '#241A00',
+        'secondary-container': '#FFEFCF',
+        'on-secondary-container': '#3D2E00',
+        'tertiary-container': '#DCE4DF',
+        'on-tertiary-container': '#161D1A',
+        'surface': '#F7F6F2',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#5E5F5C',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1ED',
+        'surface-container': '#E3E2DF',
+        'outline': '#777774',
+        'outline-variant': '#E3E2DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#90741D',
+        'on-warning': '#070707',
+        'warning-container': '#FFEFCF',
+        'on-warning-container': '#241A00',
+        'success': '#214F3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#CAFCE5',
+        'on-success-container': '#002116',
+        'dark-surface': '#111715',
+        'dark-on-surface': '#ECECE7',
+        'dark-on-surface-variant': '#B4BCB7',
+        'dark-surface-container-lowest': '#18211E',
+        'dark-surface-container-low': '#1E2925',
+        'dark-surface-container': '#26332E',
+        'dark-outline': '#7D8782',
+        'dark-outline-variant': '#2C3A34',
+        'dark-primary-accent': '#A0D1BC',
+        'dark-primary-container': '#174234',
+        'dark-on-primary-container': '#BCEDD7',
+        'dark-secondary-container': '#3D2E00',
+        'dark-on-secondary-container': '#FFEFCF',
+        'dark-tertiary-container': '#24302B',
+        'dark-on-tertiary-container': '#DCE4DF',
+        'dark-error-text': '#FFB4AB',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success-text': '#A0D1BC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'WEIGHT' 300, 'FILL' 0;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="relative min-h-[884px] max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Hero Header with Batik Pattern -->
+    <header class="relative overflow-hidden bg-primary text-on-primary rounded-b-xl px-gutter-lg pt-8 pb-9 shadow-sm flex flex-col items-center text-center">
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-10" aria-hidden="true">
+        <defs>
+          <pattern id="batik-header" width="48" height="48" patternUnits="userSpaceOnUse">
+            <circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="0" cy="0" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="48" cy="0" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="0" cy="48" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="48" cy="48" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <path d="M24 6 L28 20 L42 24 L28 28 L24 42 L20 28 L6 24 L20 20 Z" fill="none" stroke="currentColor" stroke-width="0.7"></path>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#batik-header)" class="text-warm-gold"></rect>
+      </svg>
+
+      <div class="relative z-10 flex flex-col items-center">
+        <div class="w-16 h-16 rounded-full bg-hero-green border border-warm-gold/40 flex items-center justify-center mb-4 shadow-sm">
+          <span class="material-symbols-outlined text-warm-gold text-headline-md" aria-hidden="true">notifications_active</span>
+        </div>
+
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary text-balance">
+          Jangan Sampai Terlewat
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-primary-container mt-2 text-pretty max-w-xs">
+          Aktifkan notifikasi agar TugasKu bisa mengingatkan tenggat tugasmu tepat waktu.
+        </p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md pt-gutter-xl pb-8 flex flex-col justify-between gap-gutter-xl">
+
+      <div class="flex flex-col gap-3">
+        <!-- Permission 1 -->
+        <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-md shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </div>
+          <div class="min-w-0">
+            <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Notifikasi Pengingat</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">
+              Kirim pengingat otomatis 2 jam &amp; 1 hari sebelum batas waktu pengumpulan.
+            </p>
+          </div>
+        </article>
+
+        <!-- Permission 2 -->
+        <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-md shadow-sm flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">alarm</span>
+          </div>
+          <div class="min-w-0">
+            <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Alarm Tepat Waktu</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">
+              Pastikan pengingat tetap muncul tepat waktu meski HP sedang dalam mode hemat baterai.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Actions -->
+      <div class="flex flex-col gap-2 pt-2">
+        <a href="../daftar-tugas/DaftarTugas.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full rounded-full bg-warm-gold text-on-warm-gold px-5 py-3.5 inline-flex items-center justify-center gap-2 font-headline text-label-lg transition-all duration-state-change ease-state-change hover:opacity-95 active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+          <span data-design-text-token="label-lg">Aktifkan Notifikasi</span>
+        </a>
+
+        <a href="../daftar-tugas/DaftarTugas.html" class="w-full rounded-full py-2.5 inline-flex items-center justify-center font-headline text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">Nanti Saja</a>
+      </div>
+
+    </main>
+
+  </div>
+
+
+</body></html>

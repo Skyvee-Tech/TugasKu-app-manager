@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TugasKu — Status Sinkronisasi SIKADU</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B3D2E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#BCEDD7',
+        'on-primary-container': '#002116',
+        'hero-green': '#0F4A38',
+        'on-hero-green': '#FFFFFF',
+        'warm-gold': '#D9B75B',
+        'on-warm-gold': '#241A00',
+        'secondary-container': '#FFEFCF',
+        'on-secondary-container': '#3D2E00',
+        'tertiary-container': '#DCE4DF',
+        'on-tertiary-container': '#161D1A',
+        'surface': '#F7F6F2',
+        'on-surface': '#1A1A1A',
+        'on-surface-variant': '#5E5F5C',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F1ED',
+        'surface-container': '#E3E2DF',
+        'outline': '#777774',
+        'outline-variant': '#E3E2DF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'warning': '#90741D',
+        'on-warning': '#070707',
+        'warning-container': '#FFEFCF',
+        'on-warning-container': '#241A00',
+        'success': '#214F3F',
+        'on-success': '#FFFFFF',
+        'success-container': '#CAFCE5',
+        'on-success-container': '#002116',
+        'dark-surface': '#111715',
+        'dark-on-surface': '#ECECE7',
+        'dark-on-surface-variant': '#B4BCB7',
+        'dark-surface-container-lowest': '#18211E',
+        'dark-surface-container-low': '#1E2925',
+        'dark-surface-container': '#26332E',
+        'dark-outline': '#7D8782',
+        'dark-outline-variant': '#2C3A34',
+        'dark-primary-accent': '#A0D1BC',
+        'dark-primary-container': '#174234',
+        'dark-on-primary-container': '#BCEDD7',
+        'dark-secondary-container': '#3D2E00',
+        'dark-on-secondary-container': '#FFEFCF',
+        'dark-tertiary-container': '#24302B',
+        'dark-on-tertiary-container': '#DCE4DF',
+        'dark-error-text': '#FFB4AB',
+        'dark-error-container': '#5C1414',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-success-text': '#A0D1BC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300..500,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'WEIGHT' 300, 'FILL' 0;
+    }
+    .liquid-glass-pill {
+      position: relative;
+      background: rgba(255, 255, 255, 0.62);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 10px 28px rgba(11, 61, 46, 0.14);
+    }
+    .liquid-glass-pill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.35) 55%, rgba(11, 61, 46, 0.14) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .liquid-glass-bubble {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(188, 237, 215, 0.42) 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 8px rgba(11, 61, 46, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface dark:bg-dark-surface text-on-surface dark:text-dark-on-surface font-body antialiased min-h-[884px] transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="relative min-h-[884px] max-w-md mx-auto bg-surface dark:bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="relative overflow-hidden bg-primary text-on-primary rounded-b-xl px-gutter-md pt-6 pb-7 shadow-sm">
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-10" aria-hidden="true">
+        <defs>
+          <pattern id="batik-header" width="48" height="48" patternUnits="userSpaceOnUse">
+            <circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="0" cy="0" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="48" cy="0" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="0" cy="48" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <circle cx="48" cy="48" r="10" fill="none" stroke="currentColor" stroke-width="0.9"></circle>
+            <path d="M24 6 L28 20 L42 24 L28 28 L24 42 L20 28 L6 24 L20 20 Z" fill="none" stroke="currentColor" stroke-width="0.7"></path>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#batik-header)" class="text-warm-gold"></rect>
+      </svg>
+
+      <div class="relative z-10 flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2">
+          <a href="../pengaturan/Pengaturan.html" aria-label="Kembali ke Pengaturan" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-hero-green border border-warm-gold/40 text-warm-gold hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <span data-design-text-token="title-sm" class="font-headline text-title-sm text-on-primary tracking-wide">TugasKu</span>
+        </div>
+      </div>
+
+      <div class="relative z-10">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary">Sinkronisasi SIKADU</h1>
+        <p id="sync-last-updated" data-design-text-token="body-md" class="font-body text-body-md text-primary-container mt-1">Terakhir diperbarui hari ini, 20:15 WIB</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md pt-gutter-lg pb-28 flex flex-col gap-gutter-xl">
+
+      <!-- Connection Status + Sync Now Action -->
+      <section aria-label="Status koneksi portal">
+        <article class="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-md shadow-sm flex flex-col gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_done</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <h2 class="font-headline text-title-md text-on-surface">Portal Terhubung</h2>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums mt-0.5">NIM 2206081452 • Semester Gasal 2026/2027</p>
+            </div>
+          </div>
+
+          <button id="sync-now-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full rounded-full bg-warm-gold text-on-warm-gold px-5 py-3 inline-flex items-center justify-center gap-2 font-headline text-label-lg transition-all duration-state-change ease-state-change hover:opacity-95 active:scale-95">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+            <span id="sync-now-label" data-design-text-token="label-lg">Sinkronkan Sekarang</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- Synced Data Scope -->
+      <section aria-label="Data yang disinkronkan" class="flex flex-col gap-3">
+        <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Data yang Disinkronkan</h2>
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant shadow-sm overflow-hidden">
+          <div class="p-gutter-md flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">assignment</span>
+              <div class="min-w-0">
+                <p class="font-headline text-title-sm text-on-surface">Daftar Tugas Portal</p>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">5 tugas aktif ditemukan</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">menu_book</span>
+              <div class="min-w-0">
+                <p class="font-headline text-title-sm text-on-surface">Jadwal Mata Kuliah</p>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">6 mata kuliah terdaftar</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+          </div>
+
+          <div class="p-gutter-md flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-primary text-title-lg shrink-0" aria-hidden="true">event_note</span>
+              <div class="min-w-0">
+                <p class="font-headline text-title-sm text-on-surface">Kalender Akademik</p>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Jadwal UTS &amp; UAS terbaru</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">check_circle</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sync History -->
+      <section aria-label="Riwayat sinkronisasi" class="flex flex-col gap-3">
+        <h2 data-design-text-token="title-sm" class="font-headline text-title-sm text-on-surface">Riwayat Sinkronisasi</h2>
+        <div class="rounded-lg bg-surface-container-lowest border border-outline-variant divide-y divide-outline-variant shadow-sm overflow-hidden">
+          <div class="p-gutter-md flex items-center justify-between gap-3">
+            <div>
+              <p class="font-headline text-title-sm text-on-surface">Sinkronisasi Manual</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums mt-0.5">Hari ini, 20:15 WIB • 1 tugas baru</p>
+            </div>
+            <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-headline text-label-sm">Berhasil</span>
+          </div>
+          <div class="p-gutter-md flex items-center justify-between gap-3">
+            <div>
+              <p class="font-headline text-title-sm text-on-surface">Sinkronisasi Latar Belakang</p>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums mt-0.5">Hari ini, 07:00 WIB • Tidak ada perubahan</p>
+            </div>
+            <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-headline text-label-sm">Berhasil</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Bottom Navigation (No + button) -->
+    <div class="fixed bottom-4 inset-x-0 z-30 max-w-md mx-auto px-gutter-md flex items-center pointer-events-none">
+      <nav aria-label="Navigasi utama" class="w-full h-16 rounded-full liquid-glass-pill p-1.5 grid grid-cols-3 gap-1 items-center pointer-events-auto">
+        <a href="../daftar-tugas/DaftarTugas.html" class="h-full rounded-full flex flex-col items-center justify-center gap-0.5 px-2 text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Tugas</span>
+        </a>
+        <a href="../mata-kuliah/DaftarMataKuliah.html" class="h-full rounded-full flex flex-col items-center justify-center gap-0.5 px-2 text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Mata Kuliah</span>
+        </a>
+        <a href="../pengaturan/Pengaturan.html" aria-current="page" class="h-full rounded-full liquid-glass-bubble flex flex-col items-center justify-center gap-0.5 px-2">
+          <span class="material-symbols-outlined text-title-lg text-warm-gold" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-sm" class="font-headline text-label-sm text-primary">Pengaturan</span>
+        </a>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('sync-now-btn');
+      const label = document.getElementById('sync-now-label');
+      const status = document.getElementById('sync-last-updated');
+      if (btn && label && status) {
+        btn.addEventListener('click', () => {
+          btn.disabled = true;
+          label.textContent = 'Menyinkronkan...';
+          setTimeout(() => {
+            btn.disabled = false;
+            label.textContent = 'Sinkronkan Sekarang';
+            status.textContent = 'Baru saja diperbarui • Data sudah sinkron';
+          }, 900);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
