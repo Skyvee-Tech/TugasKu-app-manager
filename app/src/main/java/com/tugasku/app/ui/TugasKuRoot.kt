@@ -32,7 +32,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -41,6 +43,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.tugasku.app.TugasKuApp
+import com.tugasku.app.BuildConfig
 import com.tugasku.app.data.NAV_STYLE_GLASS
 import com.tugasku.app.data.NAV_STYLE_LITE
 import com.tugasku.app.ui.components.TugasKuBottomBar
@@ -59,6 +62,9 @@ import com.tugasku.app.ui.tasks.TaskDetailScreen
 import com.tugasku.app.ui.tasks.TaskEditScreen
 import com.tugasku.app.ui.tasks.TaskListScreen
 import com.tugasku.app.ui.theme.TugasKuTheme
+import com.tugasku.app.ui.update.UpdateSheet
+import com.tugasku.app.ui.update.openInstallPermissionSettings
+import com.tugasku.app.ui.update.UpdateViewModel
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import kotlinx.coroutines.flow.first
@@ -88,6 +94,7 @@ fun TugasKuRoot(
     initialTaskId: Long?,
     initialRoute: String?,
     onIntentHandled: () -> Unit,
+    onReady: () -> Unit,
 ) {
     val context = LocalContext.current
     val app = context.applicationContext as TugasKuApp
@@ -99,7 +106,8 @@ fun TugasKuRoot(
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
-        onboardingDone = app.settings.onboardingDone.first()
+        onboardingDone = runCatching { app.settings.onboardingDone.first() }.getOrDefault(true)
+        onReady()
     }
 
     fun finishOnboarding() {
@@ -181,6 +189,15 @@ private fun MainScaffold(
     val transitionMillis = (200 * animationScale).toInt().coerceAtLeast(0)
     val snackbarBottomPadding = bottomBarContentPadding(extra = 0.dp)
     val hazeState = rememberHazeState()
+    val updateViewModel: UpdateViewModel = viewModel(factory = AppViewModelProvider.Factory)
+    val updateState by updateViewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    // Setelah kembali dari layar izin "Install unknown apps", lanjutkan otomatis.
+    LifecycleResumeEffect(Unit) {
+        updateViewModel.onResumed()
+        onPauseOrDispose { }
+    }
 
     LaunchedEffect(initialTaskId, initialRoute) {
         when {
@@ -313,6 +330,8 @@ private fun MainScaffold(
                     SettingsScreen(
                         onOpenProfile = { navController.navigate("profile") },
                         onOpenHistory = { navController.navigate("history") },
+                        updateState = updateState,
+                        onCheckUpdate = updateViewModel::checkNow,
                     )
                 }
                 composable("history") {
@@ -384,6 +403,23 @@ private fun MainScaffold(
                     animationScale = animationScale,
                     hazeState = hazeState,
                 )
+            }
+
+            if (updateState.showSheet) {
+                updateState.release?.let { release ->
+                    UpdateSheet(
+                        release = release,
+                        installedVersion = BuildConfig.VERSION_NAME,
+                        installState = updateState.install,
+                        onDismiss = updateViewModel::dismissSheet,
+                        onUpdateNow = updateViewModel::startDownload,
+                        onCancelDownload = updateViewModel::cancelDownload,
+                        onRetry = updateViewModel::retryDownload,
+                        onOpenInstallPermission = {
+                            openInstallPermissionSettings(context)
+                        },
+                    )
+                }
             }
         }
     }

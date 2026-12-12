@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -26,6 +27,8 @@ class SettingsRepository(private val context: Context) {
     val profileNim: Flow<String> = context.dataStore.data.map { it[PROFILE_NIM] ?: "" }
     val profileProdi: Flow<String> = context.dataStore.data.map { it[PROFILE_PRODI] ?: "" }
     val onboardingDone: Flow<Boolean> = context.dataStore.data.map { it[ONBOARDING] ?: false }
+    val lastUpdateCheck: Flow<Long> = context.dataStore.data.map { it[LAST_UPDATE_CHECK] ?: 0L }
+    val lastSuccessfulCheck: Flow<Long> = context.dataStore.data.map { it[LAST_SUCCESSFUL_CHECK] ?: 0L }
 
     suspend fun setTheme(value: String) {
         context.dataStore.edit { it[THEME] = value }
@@ -79,6 +82,14 @@ class SettingsRepository(private val context: Context) {
         context.dataStore.edit { it[ONBOARDING] = true }
     }
 
+    suspend fun setLastUpdateCheck(value: Long) {
+        context.dataStore.edit { it[LAST_UPDATE_CHECK] = value }
+    }
+
+    suspend fun setLastSuccessfulCheck(value: Long) {
+        context.dataStore.edit { it[LAST_SUCCESSFUL_CHECK] = value }
+    }
+
     private companion object {
         val THEME = stringPreferencesKey("theme")
         val NAV_STYLE = stringPreferencesKey("nav_style")
@@ -94,5 +105,7 @@ class SettingsRepository(private val context: Context) {
         val PROFILE_NIM = stringPreferencesKey("profile_nim")
         val PROFILE_PRODI = stringPreferencesKey("profile_prodi")
         val ONBOARDING = booleanPreferencesKey("onboarding_done")
+        val LAST_UPDATE_CHECK = longPreferencesKey("last_update_check")
+        val LAST_SUCCESSFUL_CHECK = longPreferencesKey("last_successful_check")
     }
 }

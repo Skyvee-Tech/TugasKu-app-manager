@@ -5,6 +5,8 @@ import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tugasku.app.data.AppDatabase
 import com.tugasku.app.data.SettingsRepository
 import com.tugasku.app.data.TaskRepository
+import com.tugasku.app.data.update.UpdateChecker
+import com.tugasku.app.data.update.UpdateClient
 import com.tugasku.app.notifications.ClassReminderScheduler
 import com.tugasku.app.notifications.DailySummaryScheduler
 import com.tugasku.app.notifications.NotificationHelper
@@ -32,6 +34,16 @@ class TugasKuApp : Application() {
     }
 
     val dailySummaryScheduler by lazy { DailySummaryScheduler(this) }
+
+    val updateClient by lazy { UpdateClient() }
+
+    val updateChecker by lazy {
+        UpdateChecker(
+            client = updateClient,
+            settings = settings,
+            currentVersion = BuildConfig.VERSION_NAME,
+        )
+    }
 
     override fun onCreate() {
         super.onCreate()

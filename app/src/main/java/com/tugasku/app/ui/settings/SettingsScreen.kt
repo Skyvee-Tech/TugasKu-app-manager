@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -75,6 +76,9 @@ import com.tugasku.app.ui.components.TugasKuIcons
 import com.tugasku.app.ui.components.TugasKuSwitch
 import com.tugasku.app.ui.components.bottomBarContentPadding
 import com.tugasku.app.ui.theme.LocalTugasKuColors
+import com.tugasku.app.ui.update.UpdateCheckStatus
+import com.tugasku.app.ui.update.UpdateUiState
+import com.tugasku.app.util.TimeUtils
 import com.tugasku.app.data.NAV_STYLE_GLASS
 import com.tugasku.app.data.NAV_STYLE_LITE
 
@@ -83,9 +87,12 @@ import com.tugasku.app.data.NAV_STYLE_LITE
 fun SettingsScreen(
     onOpenProfile: () -> Unit,
     onOpenHistory: () -> Unit,
+    updateState: UpdateUiState,
+    onCheckUpdate: () -> Unit,
     viewModel: SettingsViewModel = viewModel(factory = AppViewModelProvider.Factory),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val lastChecked by viewModel.lastSuccessfulCheck.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     val extras = LocalTugasKuColors.current
@@ -94,7 +101,6 @@ fun SettingsScreen(
     var exactAlarmAllowed by remember { mutableStateOf(canScheduleExactAlarms(context)) }
     var batteryUnrestricted by remember { mutableStateOf(isBatteryUnrestricted(context)) }
     var showFeedback by remember { mutableStateOf(false) }
-    var showUpdate by remember { mutableStateOf(false) }
     var showClassReminderDialog by remember { mutableStateOf(false) }
     var showDefaultReminderDialog by remember { mutableStateOf(false) }
     var showWeekStartDialog by remember { mutableStateOf(false) }
@@ -238,36 +244,39 @@ fun SettingsScreen(
                         title = "Hari Awal Minggu",
                         trailingText = if (state.weekStart == 1) "Senin" else "Minggu",
                         onClick = { showWeekStartDialog = true },
+                        showDivider = false,
                         icon = TugasKuIcons.CalendarMonth,
                     )
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                SectionLabel("Tentang TugasKu")
+                SettingCard {
                     SettingRow(
                         icon = TugasKuIcons.Download,
                         title = "Periksa Pembaruan",
-                        subtitle = "Versi ${BuildConfig.VERSION_NAME} • Sudah versi terbaru",
-                        onClick = { showUpdate = true },
-                        trailing = {
-                            Surface(
-                                onClick = { showUpdate = true },
-                                shape = CircleShape,
-                                color = colors.primaryContainer,
-                                contentColor = colors.onPrimaryContainer,
-                            ) {
-                                Text(
-                                    "Cek Update",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                )
-                            }
-                        },
+                        subtitle = updateSubtitle(updateState),
+                        onClick = onCheckUpdate,
+                        trailing = { UpdateStatusPill(updateState) },
                     )
                     MoreRow(
                         title = "Tentang TugasKu",
-                        trailingText = "Versi ${BuildConfig.VERSION_NAME}",
+                        trailingText = "Versi ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                         onClick = { showAboutDialog = true },
                         showDivider = false,
                         icon = Icons.Filled.Info,
                     )
                 }
+                Text(
+                    text = if (lastChecked > 0) {
+                        "Terakhir diperiksa: ${TimeUtils.formatDateTime(lastChecked)}"
+                    } else {
+                        "Terakhir diperiksa: belum pernah"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -308,9 +317,6 @@ fun SettingsScreen(
 
     if (showFeedback) {
         FeedbackSheet(onDismiss = { showFeedback = false })
-    }
-    if (showUpdate) {
-        UpdateSheet(onDismiss = { showUpdate = false })
     }
     if (showClassReminderDialog) {
         ChoiceDialog(
@@ -382,7 +388,8 @@ fun SettingsScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("TugasKu versi ${BuildConfig.VERSION_NAME}", fontWeight = FontWeight.SemiBold)
                     Text(
-                        "Pengingat tugas dan jadwal kuliah. Semua data disimpan lokal di perangkat ini. Tidak butuh akun atau internet.",
+                        "Pengingat tugas dan jadwal kuliah. Semua data disimpan lokal di perangkat ini. " +
+                            "Pemeriksaan pembaruan hanya mengambil info rilis dari GitHub, tanpa mengirim data pribadi.",
                         style = MaterialTheme.typography.bodySmall,
                         color = colors.onSurfaceVariant,
                     )
@@ -774,6 +781,46 @@ private fun SectionLabel(text: String) {
 }
 
 @Composable
+private fun UpdateStatusPill(state: UpdateUiState) {
+    val colors = MaterialTheme.colorScheme
+    if (state.status == UpdateCheckStatus.Checking) {
+        CircularProgressIndicator(
+            modifier = Modifier.size(18.dp),
+            strokeWidth = 2.dp,
+            color = colors.primary,
+        )
+        return
+    }
+    val isNewVersion = state.status == UpdateCheckStatus.UpdateAvailable
+    Surface(
+        shape = CircleShape,
+        color = if (isNewVersion) colors.primary else colors.primaryContainer,
+        contentColor = if (isNewVersion) colors.onPrimary else colors.onPrimaryContainer,
+    ) {
+        Text(
+            text = when (state.status) {
+                UpdateCheckStatus.UpdateAvailable -> "Perbarui"
+                UpdateCheckStatus.Failed -> "Coba lagi"
+                else -> "Cek Update"
+            },
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+        )
+    }
+}
+
+private fun updateSubtitle(state: UpdateUiState): String = when (state.status) {
+    UpdateCheckStatus.Idle ->
+        "Versi ${BuildConfig.VERSION_NAME} • Dicek otomatis maksimal sekali sehari"
+    UpdateCheckStatus.Checking -> "Memeriksa pembaruan..."
+    UpdateCheckStatus.UpToDate ->
+        "Versi ${BuildConfig.VERSION_NAME} • Sudah versi terbaru"
+    UpdateCheckStatus.UpdateAvailable ->
+        "Versi baru tersedia: v${state.release?.version.orEmpty()}"
+    UpdateCheckStatus.Failed -> "Gagal memeriksa, coba lagi nanti"
+}
+
+@Composable
 private fun ChoiceDialog(
     title: String,
     options: List<Pair<Int, String>>,
@@ -811,120 +858,6 @@ private fun ChoiceDialog(
             TextButton(onClick = onDismiss) { Text("Tutup") }
         },
     )
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun UpdateSheet(onDismiss: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val extras = LocalTugasKuColors.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = colors.surfaceContainerLowest,
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .navigationBarsPadding()
-                .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = colors.primary,
-                    modifier = Modifier.size(48.dp),
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            TugasKuIcons.Download,
-                            contentDescription = null,
-                            tint = colors.onPrimary,
-                        )
-                    }
-                }
-                Column(Modifier.weight(1f)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Pembaruan Aplikasi", style = MaterialTheme.typography.titleLarge)
-                        Spacer(Modifier.width(8.dp))
-                        Surface(
-                            shape = CircleShape,
-                            color = extras.gold,
-                            contentColor = extras.onGold,
-                        ) {
-                            Text(
-                                "v${BuildConfig.VERSION_NAME}",
-                                style = MaterialTheme.typography.labelSmall,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-                            )
-                        }
-                    }
-                    Text(
-                        "Versi terpasang di perangkat ini",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                }
-            }
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = colors.surfaceContainerLow,
-                border = BorderStroke(1.dp, colors.outlineVariant),
-            ) {
-                Column(
-                    Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        "Apa yang baru di versi ${BuildConfig.VERSION_NAME}",
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    listOf(
-                        "Tampilan baru mengikuti design system TugasKu.",
-                        "Jadwal kuliah, status harian, dan pengingat kelas.",
-                        "Sub-tugas, riwayat progres, profil lokal, dan feedback.",
-                    ).forEach { note ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Icon(
-                                Icons.Filled.CheckCircle,
-                                contentDescription = null,
-                                tint = colors.primary,
-                                modifier = Modifier
-                                    .padding(top = 2.dp)
-                                    .size(15.dp),
-                            )
-                            Text(
-                                note,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = colors.onSurface,
-                            )
-                        }
-                    }
-                    Text(
-                        "Kamu memakai versi terbaru yang tersedia.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                    Text(
-                        "Pemeriksaan pembaruan otomatis belum tersedia karena aplikasi belum terhubung ke server pembaruan. Setelah dirilis di Play Store, pembaruan bisa dicek dari sana.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                    Text(
-                        "Build ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = colors.onSurfaceVariant,
-                    )
-                }
-            }
-            TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
-                Text("Tutup")
-            }
-        }
-    }
 }
 
 private fun reminderMinutesLabel(minutes: Int): String = when (minutes) {

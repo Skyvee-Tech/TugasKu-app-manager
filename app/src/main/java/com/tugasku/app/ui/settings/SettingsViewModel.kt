@@ -103,6 +103,9 @@ class SettingsViewModel(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
 
+    val lastSuccessfulCheck: StateFlow<Long> = settings.lastSuccessfulCheck
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0L)
+
     fun setTheme(value: String) {
         viewModelScope.launch { settings.setTheme(value) }
     }

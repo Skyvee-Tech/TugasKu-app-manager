@@ -15,6 +15,7 @@ import com.tugasku.app.ui.settings.SettingsViewModel
 import com.tugasku.app.ui.tasks.TaskDetailViewModel
 import com.tugasku.app.ui.tasks.TaskEditViewModel
 import com.tugasku.app.ui.tasks.TaskListViewModel
+import com.tugasku.app.ui.update.UpdateViewModel
 
 object AppViewModelProvider {
     val Factory = viewModelFactory {
@@ -33,6 +34,7 @@ object AppViewModelProvider {
         initializer {
             SettingsViewModel(app().settings, app().repository, app().dailySummaryScheduler)
         }
+        initializer { UpdateViewModel(app(), app().updateChecker, app().updateClient) }
     }
 }
 

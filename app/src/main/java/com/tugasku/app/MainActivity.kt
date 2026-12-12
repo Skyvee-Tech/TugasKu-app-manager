@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.tugasku.app.notifications.EXTRA_ROUTE
 import com.tugasku.app.notifications.EXTRA_TASK_ID
 import com.tugasku.app.ui.TugasKuRoot
@@ -15,8 +16,10 @@ import com.tugasku.app.ui.TugasKuRoot
 class MainActivity : ComponentActivity() {
     private var pendingTaskId by mutableStateOf<Long?>(null)
     private var pendingRoute by mutableStateOf<String?>(null)
+    private var contentReady = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen().setKeepOnScreenCondition { !contentReady }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         pendingTaskId = intent.taskId()
@@ -31,6 +34,7 @@ class MainActivity : ComponentActivity() {
                     intent.removeExtra(EXTRA_TASK_ID)
                     intent.removeExtra(EXTRA_ROUTE)
                 },
+                onReady = { contentReady = true },
             )
         }
     }
